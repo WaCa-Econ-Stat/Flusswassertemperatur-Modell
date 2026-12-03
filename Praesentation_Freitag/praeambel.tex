@@ -1,0 +1,22 @@
+% Gemeinsame Gestaltung nach Laurenz' Beamer-Vorlage (16:9).
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  % Beamer verwendet in fetten Mathematikzeichen die Serie b statt bx.
+  \DeclareFontShape{T1}{cmss}{b}{n}{<->ssub*cmss/bx/n}{}
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+\usepackage[ngerman]{babel}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+
+% Grafiken werden proportional eingepasst und nie abgeschnitten.
+\newcommand{\Bildfolie}[2]{%
+  \begin{frame}{#1}
+    \centering
+    \includegraphics[width=\textwidth,height=0.81\textheight,keepaspectratio]{#2}
+  \end{frame}%
+}

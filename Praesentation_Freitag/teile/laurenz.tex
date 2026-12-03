@@ -1,0 +1,63 @@
+% Aktuelle Quelle: Originale/Laurenz/Latex text Laurenz.tex.
+% Inhalt und Reihenfolge unverändert; nur der Grafikpfad ist angepasst.
+\begin{frame}{Wofür brauchen wir die Fließdistanz?}
+
+  \begin{block}{Bisher zählt jede Wetterzelle gleich viel}
+    Für jeden Zeitpunkt bilden wir einen Mittelwert der Wetterwerte
+    im Einzugsgebiet.
+  \end{block}
+
+  \begin{block}{Zellen mit kurzem Fließweg stärker gewichten}
+    Eine Zelle kann in der Luftlinie nah am Pegel liegen, obwohl das
+    Wasser bis dorthin noch mehrere Flusskilometer zurücklegt.
+    Die Fließdistanz bildet diesen Weg ab.
+  \end{block}
+
+  \medskip
+
+  \textbf{Erklären die so gewichteten Wetterwerte die gemessene
+  Wassertemperatur am Pegel besser?}
+
+\end{frame}
+
+\begin{frame}{Wie bestimmen wir eine Fließdistanz pro Wetterzelle?}
+
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.50\textwidth}
+      \centering
+      {\small Fließdistanz bis Heitzenhofen für 88 Flusszellen}
+      \par\smallskip
+
+      \includegraphics[
+        trim=0bp 0bp 0bp 62bp,
+        clip,
+        width=\linewidth,
+        height=0.68\textheight,
+        keepaspectratio
+      ]{assets/laurenz/naab_cells_flow_distance.pdf}
+
+      \par\smallskip
+      {\small \textbf{Unterköblitz bis Heitzenhofen}\\
+      Rund 58 Flusskilometer}
+    \end{column}
+
+    \begin{column}{0.46\textwidth}
+      \begin{enumerate}
+        \item \textbf{Wetterzelle}\\
+              \(5{,}5\,\mathrm{km} \times 5{,}5\,\mathrm{km}\),
+              ein Wetterwert pro Zeitpunkt.
+
+        \medskip
+
+        \item \textbf{Startpunkt}\\
+              Flussstützpunkt in der Zelle, möglichst nah an der Zellmitte.
+
+        \medskip
+
+        \item \textbf{Fließdistanz}\\
+              Teilstrecken entlang des Flusses bis zum Pegel addieren.
+      \end{enumerate}
+    \end{column}
+  \end{columns}
+
+\end{frame}

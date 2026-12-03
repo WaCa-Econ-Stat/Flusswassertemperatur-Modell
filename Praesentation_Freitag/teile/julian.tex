@@ -1,0 +1,65 @@
+% Julian Bründl: Inhalt der aktualisierten PowerPoint und der Mail-Beamer-Datei.
+% Das gemeinsame Titelblatt steht in der Hauptdatei.
+% Die fünf Originalgrafiken sind unverändert aus Julians Mail-ZIP übernommen.
+
+\begin{frame}{Projektpartner}
+  \begin{itemize}
+    \item \textbf{Projektpartner:} Hannes Grün
+          (Fakultät für Geowissenschaften, LMU)
+    \medskip
+    \item \textbf{Ziel des Projektpartners:} Wassertemperaturen vorhersagen
+    \medskip
+    \item \textbf{Bedeutung:} Klimawandel und Ökosysteme
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Definitionen: Einzugsgebiet und Pegel}
+  \centering
+  \includegraphics[width=0.82\textwidth,height=0.77\textheight,keepaspectratio]{assets/julian/einzugsgebiet-und-pegel.png}
+\end{frame}
+
+\begin{frame}{Daten}
+  \begin{itemize}
+    \item \textbf{Wassertemperatur:} Zeitreihen in 3-Stunden-Auflösung
+          an 22 Pegeln (13 im Isargebiet, 9 im Naabgebiet)
+    \medskip
+    \item \textbf{Wetterdaten (CERRA):} Alle 3 Stunden je Rasterkachel
+          von ca. \(5{,}5\,\mathrm{km} \times 5{,}5\,\mathrm{km}\)\\
+          Lufttemperatur, relative Luftfeuchte, Niederschlag,
+          Globalstrahlung und Windgeschwindigkeit
+    \medskip
+    \item \textbf{Geodaten:} Pegelstandorte, Grenzen der Einzugsgebiete
+          und Flussverläufe
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{LSTM Input}
+  \begin{itemize}
+    \item Für jeden Pegel und jeden Zeitschritt werden die Werte jedes
+          meteorologischen Merkmals separat über alle Kacheln im
+          Einzugsgebiet des jeweiligen Pegels gemittelt.
+    \medskip
+    \item Das LSTM nutzt den \textbf{30-Tage-Verlauf} dieser Gebietsmittel,
+          um die Wassertemperatur am Pegel vorherzusagen.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Kernfrage 1: Flusslänge}
+  \centering
+  \includegraphics[width=\textwidth,height=0.77\textheight,keepaspectratio]{assets/julian/flusslaenge-alle-kacheln.png}
+\end{frame}
+
+\begin{frame}{Kernfrage 1: Flusslänge}
+  \centering
+  \includegraphics[width=\textwidth,height=0.77\textheight,keepaspectratio]{assets/julian/flusslaenge-letzte-kacheln.png}
+\end{frame}
+
+\begin{frame}{Kernfrage 2: Flussnähe}
+  \centering
+  \includegraphics[width=\textwidth,height=0.77\textheight,keepaspectratio]{assets/julian/flussnaehe-einzugsgebiet.png}
+\end{frame}
+
+\begin{frame}{Kernfrage 2: Flussnähe}
+  \centering
+  \includegraphics[width=\textwidth,height=0.77\textheight,keepaspectratio]{assets/julian/flussnaehe-puffer.png}
+\end{frame}

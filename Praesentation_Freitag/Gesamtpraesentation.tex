@@ -1,0 +1,58 @@
+% Kompilieren im Ordner Praesentation_Freitag:
+% latexmk -pdf -outdir=build Gesamtpraesentation.tex
+\documentclass[aspectratio=169]{beamer}
+\input{praeambel.tex}
+
+\title{Flusswassertemperatur-Projekt}
+\subtitle{Zwischenpräsentation}
+\author{Julian Bründl \and Rubin Camillo Wallner\texorpdfstring{\\}{, }
+Laurenz Müller \and Michl Bloching \and Timo Knaus}
+\date{4. Dezember 2026}
+
+% Abschnittsfolien zeigen ausschließlich das Thema.
+\newcommand{\Beitrag}[1]{%
+  \section{#1}
+  \begin{frame}
+    \centering
+    {\usebeamercolor[fg]{title}\usebeamerfont{title}#1\par}
+  \end{frame}%
+}
+
+\begin{document}
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+\begin{frame}{Gliederung}
+  \begin{enumerate}
+    \item \textbf{Einführung und Forschungsfragen}
+    \medskip
+    \item \textbf{Raster und Flussnetz}
+    \medskip
+    \item \textbf{Fließdistanz und Wetteraggregation}
+    \medskip
+    \item \textbf{Modellansatz und Hypothesen}
+  \end{enumerate}
+\end{frame}
+
+\Beitrag{Einführung und Forschungsfragen}
+\input{teile/julian.tex}
+
+\Beitrag{Raster und Flussnetz}
+\input{teile/rubin.tex}
+
+\Beitrag{Fließdistanz und Wetteraggregation}
+\input{teile/laurenz.tex}
+
+\Beitrag{Modellansatz und Hypothesen}
+\input{teile/michl.tex}
+
+\section{Quellen}
+\input{teile/quellen.tex}
+
+\begin{frame}
+  \centering
+  \LARGE Vielen Dank
+\end{frame}
+
+\end{document}

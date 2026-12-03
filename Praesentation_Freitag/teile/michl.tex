@@ -1,0 +1,253 @@
+% Quelle: Michl Bloching, WT_ZwPraesi_Modelle.pptx, Mail vom 03.12.2026.
+% Aktuelle Modellformulierung nach den Nutzerkorrekturen, elf editierbare Frames.
+% Die ENDE-Folie des Originals steht als globale Schlussfolie in der Hauptdatei.
+% Notationsabgleich und offene Punkte: siehe HINWEIS_MODELLABGLEICH.txt.
+
+\begin{frame}{Modell}
+  \small
+  \textbf{Modell für die Wassertemperatur}
+  \begin{align*}
+    \eta_{tp}
+      &:= \alpha + f_{\mathrm{pegel}}(p)
+          + f_{\mathrm{saison}}(t) + f_{\mathrm{tageszeit}}(t),\\[0.6em]
+    y_{tp}
+      &= \eta_{tp}
+         + f_{\mathrm{meteo}}\!\left(
+             \widetilde{\boldsymbol{x}}_{tp},\widetilde{\boldsymbol{x}}_{t-1,p},\ldots,
+             \widetilde{\boldsymbol{x}}_{t-239,p}\right)
+         + \varepsilon_{tp}.
+  \end{align*}
+  \medskip
+  \begin{block}{Bedingte Verteilung nach Trendkorrektur}
+    \begin{align*}
+      \widetilde y_{tp}\mid
+      \widetilde{\boldsymbol{x}}_{tp},\ldots,\widetilde{\boldsymbol{x}}_{t-239,p}
+      \;\sim\;\mathcal N\!\Bigl(
+        &\alpha + f_{\mathrm{pegel}}(p)\\[-0.2em]
+        &+ f_{\mathrm{meteo}}\!\left(
+            \widetilde{\boldsymbol{x}}_{tp},\ldots,\widetilde{\boldsymbol{x}}_{t-239,p}
+          \right),\,\sigma^2\Bigr).
+    \end{align*}
+  \end{block}
+  \smallskip
+  $\widetilde y$: trendkorrigierte Wassertemperatur;
+  $\widetilde{\boldsymbol{x}}$: trendkorrigierte Wettervariablen.
+  % Tilde-Bedeutung vom Nutzer klargestellt; kein Verfahren vorausgesetzt.
+\end{frame}
+
+\begin{frame}{Notation}
+  \small
+  $\mathrm{WT}_t=y_{tp}$ bezeichnet die Wassertemperatur am betrachteten Pegel.
+  \textbf{Tilden an den Wettervariablen kennzeichnen die Trendkorrektur.}
+  \smallskip
+  \begin{description}
+    \item[$J$] Indexmenge der CERRA-Zellen.
+    \item[$J_p$] Zellen im Einzugsgebiet des Pegels $p$.
+    \item[$\widetilde{\boldsymbol{x}}_{tp}$] Trendkorrigierte meteorologische Daten eines Pegels:
+      $\widetilde{\boldsymbol{x}}_{tp}\in\mathbb R^{|J_p|\times 5}$.
+    \item[$\widetilde{\boldsymbol{x}}_{jt}$] Trendkorrigierter Meteo-Vektor in Zelle $j$ zur Zeit $t$:
+      $\widetilde{\boldsymbol{x}}_{jt}\in\mathbb R^5$.
+    \item[$i$] Zeitverzögerung $i\in\{0,\ldots,239\}$,
+      mit Beobachtungen zum Zeitpunkt $t-i$.
+  \end{description}
+  \medskip
+  \textbf{Im Folgenden betrachten wir einen festen Pegel:}
+  \begin{itemize}
+    \item Wir schreiben $J:=J_p$ und unterdrücken den Pegelindex $p$.
+    \item $j=1,\ldots,|J|$ bezeichnet die Zelle,
+      $F\subseteq J$ die Flussgrids.
+    \item $\overline{\widetilde{\boldsymbol{x}}}_t$: Mittel der trendkorrigierten
+      Wetterwerte über alle Grids $J$ im Einzugsgebiet;\\
+      $\overline{\widetilde{\boldsymbol{x}}}_{F,t}$: Mittel nur über die Flussgrids $F$.
+  \end{itemize}
+  % Original: |J_jp| und "i von 0 bis t - 8*30"; siehe Hinweisdatei.
+\end{frame}
+
+% Verbale Erklärung zusätzlich zu Gewichte-Einführung und Formelübersicht.
+\begin{frame}{Modelle in Worten}
+  \small
+  \begin{block}{$M_0$: Mittel über das Einzugsgebiet}
+    Zu jedem Zeitpunkt mitteln wir die Wetterwerte über alle Grids
+    im Einzugsgebiet. Die Gewichte hängen nur von der Zeitverzögerung ab.
+  \end{block}
+  \smallskip
+  \begin{block}{$M'_0$: Mittel nur über die Flussgrids}
+    Zu jedem Zeitpunkt mitteln wir die Wetterwerte nur über die Flussgrids.
+    Die Gewichte hängen nur von der Zeitverzögerung ab.
+  \end{block}
+  \smallskip
+  \begin{block}{$M_1$: Nur Flussgrids}
+    Wir berücksichtigen nur die Flussgrids. Die Gewichte hängen
+    vom jeweiligen Grid und von der Zeitverzögerung ab.
+  \end{block}
+  \smallskip
+  \begin{block}{$M_2$: Alle Grids im Einzugsgebiet}
+    Wir berücksichtigen alle Grids im Einzugsgebiet. Die Gewichte hängen
+    weiterhin vom jeweiligen Grid und von der Zeitverzögerung ab.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Geplante Modellvergleiche}
+  \small
+  \begin{block}{$M'_0$ gegen $M_1$: räumliche Gewichtung der Flussgrids}
+    Beide Modelle nutzen nur die Flussgrids $F$.
+    $M'_0$ mittelt über diese Grids, $M_1$ erlaubt gridabhängige
+    Gewichte für jede Zeitverzögerung.
+  \end{block}
+  \smallskip
+  \begin{block}{$M_0$ gegen $M_2$: räumliche Gewichtung}
+    Beide Modelle nutzen alle Grids im Einzugsgebiet $J$.
+    $M_0$ mittelt über die Grids, $M_2$ erlaubt
+    gridabhängige Gewichte für jede Zeitverzögerung.
+  \end{block}
+  \smallskip
+  \begin{block}{$M_1$ gegen $M_2$: zusätzliche Grids}
+    Beide Modelle verwenden Gewichte, die von Raum und Zeit abhängen.
+    $M_1$ nutzt nur die Flussgrids $F$,
+    $M_2$ alle Grids im Einzugsgebiet $J$.
+  \end{block}
+\end{frame}
+
+\begin{frame}{$f_{\mathrm{meteo}}$ als gewichtete Summe}
+  \begin{equation*}
+    f_{\mathrm{meteo}}\!\left(
+      \widetilde{\boldsymbol{x}}_t,\widetilde{\boldsymbol{x}}_{t-1},
+      \ldots,\widetilde{\boldsymbol{x}}_{t-239}\right)
+      = \sum_{i=0}^{239}\sum_{j\in I}
+        \boldsymbol{w}_{ji}^{\mathsf T}
+        \widetilde{\boldsymbol{x}}_{j,t-i}.
+  \end{equation*}
+  \begin{equation*}
+    \boldsymbol{w}_{ji}=\boldsymbol{w}(j,i)\in\mathbb R^5.
+  \end{equation*}
+  \medskip
+  \small
+  \begin{itemize}
+    \item $i$: Zeitverzögerung; $j$: räumlicher Gridindex.
+    \item $I\subseteq J$: die im jeweiligen Modell verwendeten Grids.
+    \item $\boldsymbol{w}_{ji}$ enthält je ein Gewicht für die fünf
+      Wettervariablen im Grid $j$ zur Zeitverzögerung $i$.
+    \item $\widetilde{\boldsymbol{x}}_{j,t-i}$ sind die
+      trendkorrigierten Wetterwerte.
+  \end{itemize}
+  \medskip
+  Für die Wassertemperatur gilt:
+  $\mathrm{WT}_t=\eta_t+f_{\mathrm{meteo}}+\varepsilon_t$.
+\end{frame}
+
+\begin{frame}{Vier Modelle mit Gewichten $w$}
+  \small
+  \begin{center}
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{@{}llll@{}}
+      \textbf{Modell} & \textbf{Gewichte} & \textbf{Abhängigkeit} & \textbf{Verwendete Grids}\\
+      $M_0$ & $\boldsymbol{w}_0(i)$ & Zeit & Mittel über alle $J$\\
+      $M'_0$ & $\boldsymbol{w}_{0'}(i)$ & Zeit & Mittel über Flussgrids $F$\\
+      $M_1$ & $\boldsymbol{w}_1(j,i)$ & Raum und Zeit & Summe über Flussgrids $F$\\
+      $M_2$ & $\boldsymbol{w}_2(j,i)$ & Raum und Zeit & Summe über alle $J$
+    \end{tabular}
+  \end{center}
+  \medskip
+  \begin{itemize}
+    \item $i=0,\ldots,239$: Zeitverzögerung; $j$: räumlicher Gridindex.
+    \item $\boldsymbol{w}_m\in\mathbb R^5$:
+      je ein Gewicht für die fünf meteorologischen Variablen.
+    \item $\eta_t$ fasst Interzept, Pegel-, Saison- und Tageszeiteffekt
+      für den festen Pegel zusammen.
+  \end{itemize}
+  \medskip
+  \textbf{Alle Größen mit Tilde sind trendkorrigiert.}
+\end{frame}
+
+\begin{frame}{Modell $M_0$: Gewichte hängen nur von der Zeit ab}
+  \begin{equation*}
+    \mathrm{WT}_t
+      = \eta_t + \sum_{i=0}^{239}
+          \boldsymbol{w}_0(i)^{\mathsf T}
+          \overline{\widetilde{\boldsymbol{x}}}_{t-i}
+        + \varepsilon_t.
+  \end{equation*}
+  \medskip
+  \begin{equation*}
+    \overline{\widetilde{\boldsymbol{x}}}_{t-i}
+      = \frac{1}{|J|}
+        \sum_{j\in J}\widetilde{\boldsymbol{x}}_{j,t-i}.
+  \end{equation*}
+  \medskip
+  \begin{itemize}
+    \item Pro Zeitpunkt über alle Grids im Einzugsgebiet mitteln.
+    \medskip
+    \item $\boldsymbol{w}_0(i)$ hängt nur von der Zeitverzögerung $i$ ab.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Modell $M'_0$: Zeitgewichte, Mittel über Flussgrids}
+  \begin{equation*}
+    \mathrm{WT}_t
+      = \eta_t + \sum_{i=0}^{239}
+          \boldsymbol{w}_{0'}(i)^{\mathsf T}
+          \overline{\widetilde{\boldsymbol{x}}}_{F,t-i}
+        + \varepsilon_t.
+  \end{equation*}
+  \medskip
+  \begin{equation*}
+    \overline{\widetilde{\boldsymbol{x}}}_{F,t-i}
+      = \frac{1}{|F|}
+        \sum_{j\in F}\widetilde{\boldsymbol{x}}_{j,t-i}.
+  \end{equation*}
+  \medskip
+  \begin{itemize}
+    \item Pro Zeitpunkt nur über die Flussgrids mitteln.
+    \medskip
+    \item $\boldsymbol{w}_{0'}(i)$ hängt nur von der Zeitverzögerung $i$ ab.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Modell $M_1$: Raum und Zeit, nur Flussgrids}
+  \begin{equation*}
+    \mathrm{WT}_t
+      = \eta_t + \sum_{i=0}^{239}\sum_{j\in F}
+          \boldsymbol{w}_1(j,i)^{\mathsf T}
+          \widetilde{\boldsymbol{x}}_{j,t-i}
+        + \varepsilon_t.
+  \end{equation*}
+  \bigskip
+  \begin{itemize}
+    \item $\boldsymbol{w}_1(j,i)$ hängt von Raum und Zeit ab:
+      vom Grid $j$ und der Zeitverzögerung $i$.
+    \medskip
+    \item Die räumliche Summe läuft nur über die Flussgrids $F$.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Modell $M_2$: Raum und Zeit, alle Grids}
+  \begin{equation*}
+    \mathrm{WT}_t
+      = \eta_t + \sum_{i=0}^{239}\sum_{j\in J}
+          \boldsymbol{w}_2(j,i)^{\mathsf T}
+          \widetilde{\boldsymbol{x}}_{j,t-i}
+        + \varepsilon_t.
+  \end{equation*}
+  \bigskip
+  \begin{itemize}
+    \item $\boldsymbol{w}_2(j,i)$ hängt ebenfalls von Raum und Zeit ab.
+    \medskip
+    \item Die räumliche Summe läuft über alle Grids $J$ im Einzugsgebiet,
+      einschließlich der Grids außerhalb des Flusses.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Annahmen}
+  \begin{itemize}
+    \item Der meteorologische Beitrag ist additiv und linear in den
+      trendkorrigierten Wettervariablen $\widetilde{\boldsymbol{x}}$,
+      ohne Interaktionen zwischen den Variablen.
+    \medskip
+    \item Die genaue Form der Gewichtsfunktionen
+      $\boldsymbol{w}_0(i)$, $\boldsymbol{w}_{0'}(i)$, $\boldsymbol{w}_1(j,i)$ und
+      $\boldsymbol{w}_2(j,i)$ bleibt festzulegen.
+    \medskip
+    \item Fehler:
+      $\varepsilon_t\overset{\mathrm{iid}}{\sim}\mathcal N(0,\sigma^2)$.
+  \end{itemize}
+\end{frame}
