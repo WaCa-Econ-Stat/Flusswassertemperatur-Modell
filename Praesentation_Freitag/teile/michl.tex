@@ -118,15 +118,17 @@
         \widetilde{\boldsymbol{x}}_{j,t-i}.
   \end{equation*}
   \begin{equation*}
-    \boldsymbol{w}_{ji}=\boldsymbol{w}(j,i)\in\mathbb R^5.
+    \boldsymbol{w}_{ji}=\boldsymbol{w}(j,i)
+      =\bigl(w_{ji,1},w_{ji,2},w_{ji,3},w_{ji,4},w_{ji,5}\bigr)^{\mathsf T}
+      \in\mathbb R^5.
   \end{equation*}
   \medskip
   \small
   \begin{itemize}
     \item $i$: Zeitverzögerung; $j$: räumlicher Gridindex.
     \item $I\subseteq J$: die im jeweiligen Modell verwendeten Grids.
-    \item $\boldsymbol{w}_{ji}$ enthält je ein Gewicht für die fünf
-      Wettervariablen im Grid $j$ zur Zeitverzögerung $i$.
+    \item $\boldsymbol{w}_{ji}$ enthält \textbf{fünf separate Gewichte}:
+      eines pro Wettervariable im Grid $j$ zur Zeitverzögerung $i$.
     \item $\widetilde{\boldsymbol{x}}_{j,t-i}$ sind die
       trendkorrigierten Wetterwerte.
   \end{itemize}
@@ -151,7 +153,7 @@
   \begin{itemize}
     \item $i=0,\ldots,239$: Zeitverzögerung; $j$: räumlicher Gridindex.
     \item $\boldsymbol{w}_m\in\mathbb R^5$:
-      je ein Gewicht für die fünf meteorologischen Variablen.
+      \textbf{fünf separate Gewichte -- eines pro meteorologischer Variable}.
     \item $\eta_t$ fasst Interzept, Pegel-, Saison- und Tageszeiteffekt
       für den festen Pegel zusammen.
   \end{itemize}
